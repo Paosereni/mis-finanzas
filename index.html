@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mis Finanzas</title>
-<meta name="app-version" content="3.0.0">
+<meta name="app-version" content="3.1.0">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="lib/xlsx-writer.js"></script>
 <script src="lib/pdf-writer.js"></script>
@@ -919,7 +919,7 @@ async function exportAs(kind){
 }
 
 /* ================= v2 · Protección de datos: respaldos, papelera, historial, exportación ================= */
-const SCHEMA=3,APPV='3.0.0';
+const SCHEMA=3,APPV='3.1.0';
 const clone=o=>o==null?o:JSON.parse(JSON.stringify(o));
 const fmtDT=ts=>ts?new Intl.DateTimeFormat('es-EC',{dateStyle:'medium',timeStyle:'short'}).format(new Date(ts)):'Nunca';
 const fmtSize=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1).replace('.',',')+' KB':(b/1048576).toFixed(2).replace('.',',')+' MB';
@@ -1455,7 +1455,7 @@ $('#tEmpty').onclick=()=>{const n=(S.trash||[]).length;if(!n)return;doubleConfir
 $('#loadDemo').onclick=()=>doubleConfirm('Se reemplazarán tus datos por datos de ejemplo. Antes se guardará una copia en el historial.',async()=>{const pre=await preBackup('cargar datos de ejemplo',true);if(hasData()&&!pre)return toast('No se pudo crear la copia previa; no se hizo ningún cambio.');const d=demoData();S=upgradeState({cfg:d.cfg,movs:d.movs,trash:S.trash,audit:S.audit,prefs:S.prefs});logA('restaurar','app','','Datos de ejemplo cargados',null,null,{bk:pre&&pre.id});demo=false;persist([],true);render();toast('Datos de ejemplo cargados')});
 $('#wipe').onclick=()=>doubleConfirm('Se borrarán todos tus movimientos, cuentas, presupuestos y metas. Antes se guardará una copia en el historial para poder volver atrás.',async()=>{const pre=await preBackup('borrar todos los datos',true);if(hasData()&&!pre)return toast('No se pudo crear la copia previa; no se borró nada.');wipe();logA('restaurar','app','','Todos los datos borrados',null,null,{bk:pre&&pre.id});saveLocal();toast('Datos borrados. Puedes volver atrás desde Historial de actividad.')});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TITLES[h]&&h!==UI.tab){UI.tab=h;render()}});
-const MFAPP={get S(){return S},persist,saveLocal,logA,preBackup,toTrash,deleteMov,removeEntity,restoreItem,render,go,sheet,confirmBox,toast,money,money0,pct,esc,uid,todayS,pd,ymd,addMonths,mkOf,dim,mName,mShort,dShort,acc,cat,catName,accBalance,monthSummary,budgetOf,budgetTotal,toCents,centsToInput,ico,openForm,upcoming,saveFile,movRow,movLabel,fig,tipOn,F,UI,TITLES,PER_L,rangeFor,reportData,buildXlsx,buildPdf,exportAs};
+const MFAPP={get S(){return S},persist,saveLocal,logA,preBackup,toTrash,deleteMov,removeEntity,restoreItem,render,go,sheet,confirmBox,toast,money,money0,pct,esc,uid,todayS,pd,ymd,addMonths,mkOf,dim,mName,mShort,dShort,acc,cat,catName,accBalance,monthSummary,budgetOf,budgetTotal,toCents,centsToInput,ico,openForm,upcoming,saveFile,movRow,movLabel,fig,tipOn,F,UI,TITLES,PER_L,rangeFor,reportData,buildXlsx,buildPdf,exportAs,exportBackupDialog};
 window.MFAPP=MFAPP;if(window.MFMOD)MFMOD.init(MFAPP);
 {const h=location.hash.slice(1);if(TITLES[h])UI.tab=h}
 window.MF={toCents,monthSummary,accBalance,demoData,get S(){return S},set S(v){S=v},periodRange,F,upcoming,budgetOf};

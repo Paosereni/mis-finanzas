@@ -1,7 +1,7 @@
 // Mis Finanzas · service worker v3: la app completa funciona sin conexión.
 // Al publicar una nueva versión, cambia el número de VERSION para que el iPad la descargue.
 // El service worker solo guarda los ARCHIVOS de la app; tus datos viven aparte y nunca se tocan aquí.
-const VERSION = 'mis-finanzas-v4';
+const VERSION = 'mis-finanzas-v5';
 const APP = [
   './', './index.html', './manifest.webmanifest',
   './lib/xlsx-writer.js', './lib/pdf-writer.js', './lib/modulos-core.js', './lib/modulos.js',
